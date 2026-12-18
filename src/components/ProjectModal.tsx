@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { X, ExternalLink, Play, Image as ImageIcon } from 'lucide-react';
 import { ProjectItem } from '../data/projects';
+import { useLanguage } from '../i18n/LanguageContext';
 import { MotionDesignArtwork } from './MotionDesignArtwork';
 
 interface ProjectModalProps {
@@ -9,6 +10,7 @@ interface ProjectModalProps {
 }
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const { t } = useLanguage();
   const [viewMode, setViewMode] = useState<'video' | 'still'>('video');
 
   useEffect(() => {
@@ -30,6 +32,14 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
   if (!project) return null;
 
+  const localized = t.works.projects[project.id];
+  const title = localized?.title ?? project.title;
+  const category = localized?.category ?? project.category;
+  const extendedDescription =
+    localized?.extendedDescription ?? project.extendedDescription;
+  const thumbnailAlt = localized?.thumbnailAlt ?? project.thumbnailAlt;
+  const deliverables = localized?.deliverables ?? project.deliverables;
+
   return (
     <div
       role="dialog"
@@ -45,9 +55,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         {/* Top Header Bar */}
         <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-white/10">
           <div className="flex items-center gap-3 font-mono-tabular text-xs text-zinc-400">
-            <span className="text-[#E5A93C] font-medium">Project {project.number}</span>
+            <span className="text-[#E5A93C] font-medium">
+              {t.works.projectLabel} {project.number}
+            </span>
             <span aria-hidden="true" className="text-zinc-600">·</span>
-            <span>{project.category}</span>
+            <span>{category}</span>
             <span aria-hidden="true" className="text-zinc-600">·</span>
             <span>{project.year}</span>
           </div>
@@ -55,7 +67,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close project detail"
+            aria-label={t.works.closeModal}
             className="inline-flex items-center justify-center w-10 h-10 -mr-2 text-zinc-300 hover:text-[#F4F3EF] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5A93C]"
           >
             <X className="w-5 h-5" />
@@ -80,7 +92,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           ) : project.thumbnailUrl ? (
             <img
               src={project.thumbnailUrl}
-              alt={project.thumbnailAlt}
+              alt={thumbnailAlt}
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
@@ -96,20 +108,20 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               id="project-modal-title"
               className="font-display text-2xl md:text-3xl font-bold tracking-tight text-[#F4F3EF]"
             >
-              {project.title}
+              {title}
             </h2>
             <p className="text-sm md:text-base leading-relaxed text-zinc-300">
-              {project.extendedDescription}
+              {extendedDescription}
             </p>
           </div>
 
           <div className="lg:col-span-4 space-y-5 pt-6 lg:pt-0 border-t border-white/10 lg:border-t-0">
             <div className="space-y-2">
               <p className="font-mono-tabular text-xs uppercase tracking-wider text-zinc-500">
-                Deliverables
+                {t.works.deliverablesLabel}
               </p>
               <ul className="space-y-1.5 text-sm text-zinc-300">
-                {project.deliverables.map((item) => (
+                {deliverables.map((item) => (
                   <li key={item} className="flex items-center gap-2">
                     <span aria-hidden="true" className="text-[#E5A93C]">·</span>
                     <span>{item}</span>
@@ -128,12 +140,12 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   {viewMode === 'video' ? (
                     <>
                       <ImageIcon className="w-3.5 h-3.5" />
-                      <span>View Still</span>
+                      <span>{t.works.viewStill}</span>
                     </>
                   ) : (
                     <>
                       <Play className="w-3.5 h-3.5" />
-                      <span>Play Reel</span>
+                      <span>{t.works.playReel}</span>
                     </>
                   )}
                 </button>
@@ -146,7 +158,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium tracking-wide bg-[#E5A93C] text-[#080809] hover:bg-[#f0ba59] transition-colors whitespace-nowrap"
                 >
-                  <span>Full Project</span>
+                  <span>{t.works.fullProject}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               )}

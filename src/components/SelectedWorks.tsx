@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { projects, selectedWorksMeta, ProjectItem } from '../data/projects';
+import { projects, ProjectItem } from '../data/projects';
+import { useLanguage } from '../i18n/LanguageContext';
 import { ProjectCard } from './ProjectCard';
 import { ProjectModal } from './ProjectModal';
 
 export function SelectedWorks() {
+  const { t } = useLanguage();
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   return (
@@ -17,19 +19,19 @@ export function SelectedWorks() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end pb-8 md:pb-12">
           <div className="lg:col-span-7">
             <p className="font-mono-tabular text-xs uppercase tracking-[0.16em] text-[#E5A93C] mb-4">
-              Portfolio Archive
+              {t.works.archiveLabel}
             </p>
             <h2
               id="selected-works-heading"
               className="font-display font-extrabold text-[clamp(2.25rem,4.5vw,4rem)] leading-[0.98] tracking-[-0.03em] text-[#F4F3EF]"
             >
-              {selectedWorksMeta.heading}
+              {t.works.heading}
             </h2>
           </div>
 
           <div className="lg:col-span-5">
             <p className="text-base md:text-lg text-zinc-400 leading-relaxed max-w-md lg:ml-auto">
-              {selectedWorksMeta.subheading}
+              {t.works.subheading}
             </p>
           </div>
         </div>

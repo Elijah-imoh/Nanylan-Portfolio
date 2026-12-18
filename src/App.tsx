@@ -1,16 +1,12 @@
 import { useState, useEffect, useCallback } from 'react';
+import { LanguageProvider } from './i18n/LanguageContext';
 import { Navbar, NavActiveItem } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { SelectedWorks } from './components/SelectedWorks';
 import { ContactFooter } from './components/ContactFooter';
-import { siteConfig } from './data/siteConfig';
 
-export default function App() {
+function PortfolioShell() {
   const [inWorksSection, setInWorksSection] = useState(false);
-
-  useEffect(() => {
-    document.title = `${siteConfig.brandName} — ${siteConfig.professionalTitle} | Film, Broadcast & Aerial`;
-  }, []);
 
   useEffect(() => {
     if (window.location.hash === '#selected-works') {
@@ -65,5 +61,13 @@ export default function App() {
 
       <ContactFooter />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <PortfolioShell />
+    </LanguageProvider>
   );
 }

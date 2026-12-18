@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { siteConfig } from '../data/siteConfig';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface LetterState {
   el: HTMLSpanElement | null;
@@ -14,6 +15,7 @@ const LIFT = 34;
 const GROW = 0.06;
 
 export function ContactFooter() {
+  const { t } = useLanguage();
   const footerRef = useRef<HTMLElement | null>(null);
   const lettersRef = useRef<LetterState[]>([]);
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -169,7 +171,7 @@ export function ContactFooter() {
         {/* Direct Contact */}
         <div>
           <div className="font-mono-tabular text-[0.72rem] tracking-[0.16em] uppercase text-[var(--footer-label)] mb-3.5">
-            Direct contact
+            {t.footer.directContact}
           </div>
           <a
             href={`mailto:${siteConfig.contact.email}`}
@@ -182,7 +184,7 @@ export function ContactFooter() {
         {/* Column 3: Channels */}
         <div>
           <div className="font-mono-tabular text-[0.72rem] tracking-[0.16em] uppercase text-[var(--footer-label)] mb-3.5">
-            Channels
+            {t.footer.channels}
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             {siteConfig.contact.socialLinks.map((social) => (
@@ -200,14 +202,14 @@ export function ContactFooter() {
 
       {/* Bottom Row: Copyright */}
       <div className="max-w-[1240px] mx-auto mt-12 md:mt-[72px] px-8 flex flex-wrap justify-between items-center gap-4 font-mono-tabular text-[0.75rem] text-[var(--footer-label)]">
-        <span>{siteConfig.copyright}</span>
+        <span>{t.footer.copyright}</span>
       </div>
 
       {/* Floating Accessible Back-to-Top Button (visible once scrolled past hero) */}
       <button
         type="button"
         onClick={scrollToTop}
-        aria-label="Back to top"
+        aria-label={t.footer.backToTop}
         aria-hidden={!showBackToTop}
         tabIndex={showBackToTop ? 0 : -1}
         className={`group fixed bottom-6 right-6 z-30 inline-flex items-center gap-2.5 px-4 py-2.5 min-h-[44px] bg-[#111113]/95 backdrop-blur-md border border-white/15 font-mono-tabular text-[0.72rem] tracking-[0.14em] uppercase text-[var(--footer-text)] cursor-pointer transition-all duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:border-[var(--accent)] focus-visible:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-4 whitespace-nowrap ${
@@ -216,7 +218,7 @@ export function ContactFooter() {
             : 'opacity-0 translate-y-2 pointer-events-none'
         }`}
       >
-        <span>Back to top</span>
+        <span>{t.footer.backToTop}</span>
         <svg
           width="12"
           height="14"

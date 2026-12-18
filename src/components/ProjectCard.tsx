@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Film } from 'lucide-react';
 import { ProjectItem } from '../data/projects';
+import { useLanguage } from '../i18n/LanguageContext';
 import { MotionDesignArtwork } from './MotionDesignArtwork';
 
 interface ProjectCardProps {
@@ -9,7 +10,14 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, onSelect }: ProjectCardProps) {
+  const { t } = useLanguage();
   const [imageError, setImageError] = useState(false);
+
+  const localized = t.works.projects[project.id];
+  const title = localized?.title ?? project.title;
+  const category = localized?.category ?? project.category;
+  const description = localized?.description ?? project.description;
+  const thumbnailAlt = localized?.thumbnailAlt ?? project.thumbnailAlt;
 
   const showImage = Boolean(project.thumbnailUrl) && !imageError;
 
@@ -25,7 +33,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
           {showImage ? (
             <img
               src={project.thumbnailUrl}
-              alt={project.thumbnailAlt}
+              alt={thumbnailAlt}
               loading="lazy"
               referrerPolicy="no-referrer"
               onError={() => setImageError(true)}
@@ -39,7 +47,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
             <div className="w-full h-full flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#141417] to-[#0b0b0d] text-zinc-500 p-6">
               <Film className="w-8 h-8 text-[#E5A93C]/70" />
               <span className="font-display text-sm tracking-wide text-zinc-300">
-                {project.title}
+                {title}
               </span>
             </div>
           )}
@@ -58,7 +66,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
               {project.number}
             </span>
             <div className="flex items-center gap-2 font-mono-tabular text-xs text-zinc-400 truncate">
-              <span className="truncate">{project.category}</span>
+              <span className="truncate">{category}</span>
               <span aria-hidden="true" className="text-zinc-600">·</span>
               <span className="shrink-0">{project.year}</span>
             </div>
@@ -66,7 +74,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
 
           <div className="flex items-baseline justify-between gap-4 pt-1">
             <h3 className="font-display text-2xl md:text-[26px] font-bold tracking-tight text-[#F4F3EF] group-hover:text-[#E5A93C] transition-colors duration-200">
-              {project.title}
+              {title}
             </h3>
             <ArrowUpRight
               aria-hidden="true"
@@ -75,7 +83,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
           </div>
 
           <p className="text-sm md:text-[15px] leading-relaxed text-zinc-400 max-w-prose">
-            {project.description}
+            {description}
           </p>
         </div>
       </button>

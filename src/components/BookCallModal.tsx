@@ -1,28 +1,25 @@
 import { useState, useEffect, FormEvent } from 'react';
 import { X, Check, Copy, Mail, Phone } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface BookCallModalProps {
   open: boolean;
   onClose: () => void;
 }
 
-const disciplines = [
-  'Video Production',
-  'Live Broadcast & Streaming',
-  'Drone Cinematography',
-  'Graphics & Motion Design',
-  'Digital Content & Social',
-];
-
 export function BookCallModal({ open, onClose }: BookCallModalProps) {
+  const { t } = useLanguage();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [discipline, setDiscipline] = useState(disciplines[0]);
+  const [disciplineIndex, setDisciplineIndex] = useState(0);
   const [preferredDate, setPreferredDate] = useState('');
   const [notes, setNotes] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const disciplines = t.bookModal.disciplines;
+  const selectedDiscipline = disciplines[disciplineIndex] ?? disciplines[0] ?? '';
 
   useEffect(() => {
     if (!open) return;
@@ -70,12 +67,12 @@ export function BookCallModal({ open, onClose }: BookCallModalProps) {
         {/* Header */}
         <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-white/10">
           <p className="font-mono-tabular text-xs uppercase tracking-[0.14em] text-[#E5A93C]">
-            {siteConfig.brandName} · Consultation
+            {t.bookModal.kicker}
           </p>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close booking modal"
+            aria-label={t.bookModal.closeLabel}
             className="inline-flex items-center justify-center w-10 h-10 -mr-2 text-zinc-400 hover:text-[#F4F3EF] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5A93C]"
           >
             <X className="w-5 h-5" />
@@ -88,10 +85,10 @@ export function BookCallModal({ open, onClose }: BookCallModalProps) {
               id="book-call-title"
               className="font-display text-2xl md:text-3xl font-bold tracking-tight text-[#F4F3EF]"
             >
-              Book a Call
+              {t.bookModal.title}
             </h2>
             <p className="text-sm text-zinc-400 mt-1.5 leading-relaxed">
-              Schedule a discovery call for film production, live broadcast operations, drone cinematography, or digital storytelling.
+              {t.bookModal.subtitle}
             </p>
           </div>
 
@@ -99,31 +96,32 @@ export function BookCallModal({ open, onClose }: BookCallModalProps) {
             <div className="py-8 px-6 border border-white/10 bg-[#080809] space-y-4">
               <div className="inline-flex items-center gap-2 text-[#E5A93C] font-mono-tabular text-xs uppercase tracking-wider">
                 <Check className="w-4 h-4" />
-                <span>Request Prepared</span>
+                <span>{t.bookModal.requestPrepared}</span>
               </div>
               <p className="text-sm text-zinc-200 leading-relaxed">
-                Thank you{name ? `, ${name}` : ''}. Your call inquiry for{' '}
-                <span className="text-[#F4F3EF] font-medium">{discipline}</span>
-                {preferredDate ? ` on ${preferredDate}` : ''} has been logged. You can also send it directly via your email client below.
+                {t.bookModal.thankYouPrefix}
+                {name ? `, ${name}` : ''}. {t.bookModal.thankYouMid}{' '}
+                <span className="text-[#F4F3EF] font-medium">{selectedDiscipline}</span>
+                {preferredDate ? ` (${preferredDate})` : ''} {t.bookModal.thankYouSuffix}
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
                   href={`mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(
-                    `Call Request: ${discipline} — ${name || 'New Inquiry'}`
+                    `${selectedDiscipline} — ${name || 'New Inquiry'}`
                   )}&body=${encodeURIComponent(
-                    `Name: ${name}\nEmail: ${email}\nDiscipline: ${discipline}\nPreferred Date: ${preferredDate || 'Flexible'}\n\nProject Brief:\n${notes}`
+                    `${t.bookModal.nameLabel}: ${name}\n${t.bookModal.emailLabel}: ${email}\n${t.bookModal.focusLabel}: ${selectedDiscipline}\n${t.bookModal.dateLabel}: ${preferredDate || '-'}\n\n${t.bookModal.briefLabel}:\n${notes}`
                   )}`}
                   className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#E5A93C] text-[#080809] font-display text-xs font-bold tracking-[0.1em] uppercase hover:bg-[#f0ba59] transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5" />
-                  <span>Open Email Draft</span>
+                  <span>{t.bookModal.openEmailDraft}</span>
                 </a>
                 <button
                   type="button"
                   onClick={onClose}
                   className="px-5 py-2.5 border border-white/15 text-xs font-medium text-zinc-300 hover:text-[#F4F3EF] transition-colors cursor-pointer"
                 >
-                  Done
+                  {t.bookModal.done}
                 </button>
               </div>
             </div>
@@ -131,25 +129,29 @@ export function BookCallModal({ open, onClose }: BookCallModalProps) {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <label className="block space-y-1.5">
-                  <span className="font-mono-tabular text-xs text-zinc-400">Your Name</span>
+                  <span className="font-mono-tabular text-xs text-zinc-400">
+                    {t.bookModal.nameLabel}
+                  </span>
                   <input
                     type="text"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Alex Morgan"
+                    placeholder={t.bookModal.namePlaceholder}
                     className="w-full px-3.5 py-2.5 bg-[#080809] border border-white/12 text-sm text-[#F4F3EF] placeholder:text-zinc-600 focus:outline-none focus:border-[#E5A93C]"
                   />
                 </label>
 
                 <label className="block space-y-1.5">
-                  <span className="font-mono-tabular text-xs text-zinc-400">Email Address</span>
+                  <span className="font-mono-tabular text-xs text-zinc-400">
+                    {t.bookModal.emailLabel}
+                  </span>
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="alex@studio.com"
+                    placeholder={t.bookModal.emailPlaceholder}
                     className="w-full px-3.5 py-2.5 bg-[#080809] border border-white/12 text-sm text-[#F4F3EF] placeholder:text-zinc-600 focus:outline-none focus:border-[#E5A93C]"
                   />
                 </label>
@@ -157,14 +159,16 @@ export function BookCallModal({ open, onClose }: BookCallModalProps) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <label className="block space-y-1.5">
-                  <span className="font-mono-tabular text-xs text-zinc-400">Project Focus</span>
+                  <span className="font-mono-tabular text-xs text-zinc-400">
+                    {t.bookModal.focusLabel}
+                  </span>
                   <select
-                    value={discipline}
-                    onChange={(e) => setDiscipline(e.target.value)}
+                    value={disciplineIndex}
+                    onChange={(e) => setDisciplineIndex(Number(e.target.value))}
                     className="w-full px-3.5 py-2.5 bg-[#080809] border border-white/12 text-sm text-[#F4F3EF] focus:outline-none focus:border-[#E5A93C]"
                   >
-                    {disciplines.map((item) => (
-                      <option key={item} value={item}>
+                    {disciplines.map((item, idx) => (
+                      <option key={idx} value={idx}>
                         {item}
                       </option>
                     ))}
@@ -172,7 +176,9 @@ export function BookCallModal({ open, onClose }: BookCallModalProps) {
                 </label>
 
                 <label className="block space-y-1.5">
-                  <span className="font-mono-tabular text-xs text-zinc-400">Preferred Date</span>
+                  <span className="font-mono-tabular text-xs text-zinc-400">
+                    {t.bookModal.dateLabel}
+                  </span>
                   <input
                     type="date"
                     value={preferredDate}
@@ -183,12 +189,14 @@ export function BookCallModal({ open, onClose }: BookCallModalProps) {
               </div>
 
               <label className="block space-y-1.5">
-                <span className="font-mono-tabular text-xs text-zinc-400">Brief / Timeline</span>
+                <span className="font-mono-tabular text-xs text-zinc-400">
+                  {t.bookModal.briefLabel}
+                </span>
                 <textarea
                   rows={3}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Share production dates, deliverables, or broadcast requirements..."
+                  placeholder={t.bookModal.briefPlaceholder}
                   className="w-full px-3.5 py-2.5 bg-[#080809] border border-white/12 text-sm text-[#F4F3EF] placeholder:text-zinc-600 focus:outline-none focus:border-[#E5A93C] resize-none"
                 />
               </label>
@@ -198,7 +206,7 @@ export function BookCallModal({ open, onClose }: BookCallModalProps) {
                   type="submit"
                   className="px-6 py-3 bg-[#E5A93C] text-[#080809] font-display text-xs font-bold tracking-[0.12em] uppercase hover:bg-[#f0ba59] transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  Request Call
+                  {t.bookModal.submitCta}
                 </button>
 
                 <div className="flex items-center gap-4 text-xs font-mono-tabular text-zinc-400">
@@ -210,12 +218,12 @@ export function BookCallModal({ open, onClose }: BookCallModalProps) {
                     {copiedEmail ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-[#E5A93C]" />
-                        <span className="text-[#E5A93C]">Copied</span>
+                        <span className="text-[#E5A93C]">{t.bookModal.copied}</span>
                       </>
                     ) : (
                       <>
                         <Copy className="w-3.5 h-3.5" />
-                        <span>Copy Email</span>
+                        <span>{t.bookModal.copyEmail}</span>
                       </>
                     )}
                   </button>
@@ -224,7 +232,7 @@ export function BookCallModal({ open, onClose }: BookCallModalProps) {
                     className="inline-flex items-center gap-1.5 hover:text-[#E5A93C] transition-colors"
                   >
                     <Phone className="w-3.5 h-3.5" />
-                    <span>Call</span>
+                    <span>{t.bookModal.call}</span>
                   </a>
                 </div>
               </div>

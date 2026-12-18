@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { ArrowDown, Calendar } from 'lucide-react';
-import { siteConfig } from '../data/siteConfig';
+import { useLanguage } from '../i18n/LanguageContext';
 import { AnimatedTitles } from './AnimatedTitles';
 import { Showreel } from './Showreel';
 import { BookCallModal } from './BookCallModal';
@@ -32,6 +32,7 @@ interface HeroProps {
 }
 
 export function Hero({ onExploreWork }: HeroProps) {
+  const { t } = useLanguage();
   const [bookCallOpen, setBookCallOpen] = useState(false);
   const [calFailed, setCalFailed] = useState(false);
 
@@ -111,29 +112,29 @@ export function Hero({ onExploreWork }: HeroProps) {
       <div className="relative z-10 max-w-[1320px] w-full mx-auto px-6 md:px-10 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           {/* Primary Editorial Identity & Headline */}
-          <div className="lg:col-span-9 space-y-5 md:space-y-6 animate-fade-slide-up">
+          <div className="lg:col-span-8 space-y-5 md:space-y-6 animate-fade-slide-up">
             {/* Editorial Metadata Line (unboxed, clean typographic separators) */}
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs md:text-[13px] font-mono-tabular tracking-wider text-zinc-300">
               <span className="text-[#F4F3EF] font-medium">NANYLAN</span>
               <span aria-hidden="true" className="text-zinc-500">·</span>
-              <span>{siteConfig.experienceLabel}</span>
+              <span>{t.hero.experienceLabel}</span>
               <span aria-hidden="true" className="text-zinc-500">·</span>
-              <span className="text-zinc-400">{siteConfig.locationLabel}</span>
+              <span className="text-zinc-400">{t.hero.locationLabel}</span>
             </div>
 
             {/* Oversized Bold Display Headline */}
             <h1 className="font-display font-extrabold text-[clamp(2.5rem,6.4vw,5.5rem)] leading-[0.94] tracking-[-0.03em] text-[#F4F3EF] max-w-4xl">
-              {siteConfig.heroHeadline}
+              {t.hero.headline}
             </h1>
 
             {/* Continuously Rotating Professional Title */}
             <div className="pt-1">
-              <AnimatedTitles titles={siteConfig.rotatingTitles} />
+              <AnimatedTitles titles={t.hero.rotatingTitles} />
             </div>
 
             {/* Supporting Introduction */}
             <p className="text-base md:text-lg text-zinc-300 max-w-xl leading-relaxed pt-1">
-              {siteConfig.heroIntro}
+              {t.hero.intro}
             </p>
 
             {/* Primary & Secondary CTAs */}
@@ -143,7 +144,7 @@ export function Hero({ onExploreWork }: HeroProps) {
                 onClick={onExploreWork}
                 className="group inline-flex items-center gap-3 px-7 py-3.5 bg-[#E5A93C] text-[#080809] font-display text-xs md:text-sm font-bold tracking-[0.12em] uppercase hover:bg-[#f0ba59] transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E5A93C]"
               >
-                <span>{siteConfig.heroCtaLabel}</span>
+                <span>{t.hero.exploreCta}</span>
                 <ArrowDown
                   aria-hidden="true"
                   className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5"
@@ -156,7 +157,7 @@ export function Hero({ onExploreWork }: HeroProps) {
                 className="inline-flex items-center gap-2.5 px-7 py-3.5 border border-white/25 bg-[#080809]/45 text-[#F4F3EF] font-display text-xs md:text-sm font-bold tracking-[0.12em] hover:border-[#E5A93C] hover:text-[#E5A93C] transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E5A93C]"
               >
                 <Calendar aria-hidden="true" className="w-4 h-4" />
-                <span>Book a Call</span>
+                <span>{t.hero.bookCallCta}</span>
               </button>
             </div>
           </div>
